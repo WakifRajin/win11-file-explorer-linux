@@ -9,7 +9,7 @@ from PyQt5.QtCore import QCoreApplication, QEvent, QObject, Qt, QTimer
 from PyQt5.QtGui import QIcon
 from PyQt5.QtWidgets import QApplication
 
-from . import fs
+from . import __version__, fs
 from .settings import S
 from .theme import T
 from .widgets import app_stylesheet
@@ -98,7 +98,13 @@ def main():
     how = parser.add_mutually_exclusive_group()
     how.add_argument("--select", action="store_true", help="show the given files and folders selected in the folder they are in")
     how.add_argument("--properties", action="store_true", help="the same, and open their Properties")
+    how.add_argument("--make-default", action="store_true", help='open folders with File Explorer, and "Show in folder" in other apps')
+    how.add_argument("--undo-default", action="store_true", help="go back to your desktop's own file manager")
+    parser.add_argument("--version", action="version", version=f"File Explorer {__version__}")
     opts = parser.parse_args()
+    if opts.make_default or opts.undo_default:
+        from . import defaults
+        return defaults.make_default() if opts.make_default else defaults.undo_default()
     app = create_app(sys.argv)
     from .window import open_window
     if opts.select or opts.properties:

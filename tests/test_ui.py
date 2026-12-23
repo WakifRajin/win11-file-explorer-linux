@@ -18,7 +18,7 @@ from PyQt5.QtGui import QDragEnterEvent, QDragMoveEvent, QDropEvent, QMouseEvent
 from PyQt5.QtTest import QTest  # noqa: E402
 from PyQt5.QtWidgets import QApplication, QLineEdit  # noqa: E402
 
-from explorer import fs, ops, service  # noqa: E402
+from explorer import defaults, fs, ops, service  # noqa: E402
 from explorer.app import create_app, to_items, to_location  # noqa: E402
 
 app = create_app(["test"])
@@ -551,6 +551,16 @@ class UI(unittest.TestCase):
         self.w = open_window(*to_items([a, sub]))
         self.settle()
         self.assertEqual(sorted(self.picked()), ["a1.txt", "sub"])
+
+    def test_undo_default_keeps_other_settings(self):
+        path, ours = self.dir + "/mimeapps.list", defaults.APP_ID
+        with open(path, "w") as f:
+            f.write(f"# mine\n[Default Applications]\ntext/html=web.desktop\ninode/directory={ours}\n\n[Added Associations]\ninode/directory={ours};other.desktop;\n")
+        self.assertTrue(defaults.drop_association(path))
+        with open(path) as f:
+            self.assertEqual(f.read(), "# mine\n[Default Applications]\ntext/html=web.desktop\n\n[Added Associations]\ninode/directory=other.desktop;\n")
+        self.assertFalse(defaults.drop_association(path))
+        self.assertFalse(defaults.drop_association(path + ".gone"))
 
     def test_show_in_folder_commands(self):
         uri = "file://" + self.dir + "/a%20%231.txt"

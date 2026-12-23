@@ -28,44 +28,53 @@ files, and it can replace your default file manager.
 
 ## Install
 
-You need Python 3 with PyQt5 and PyGObject. On Ubuntu, Debian, Linux Mint, Pop!_OS and Zorin OS:
+### Ubuntu, Debian, Linux Mint, Pop!_OS and Zorin OS
+
+Download the `.deb` file from the [latest release](https://github.com/WakifRajin/win11-file-explorer-linux/releases/latest),
+then install it from the folder it was saved in:
+
+```bash
+sudo apt install ./win11-file-explorer_*_all.deb
+```
+
+**File Explorer** is now in your applications menu. To open folders with it, and "Show in folder" in other apps
+such as browsers, run this once:
+
+```bash
+win11-file-explorer --make-default
+```
+
+`win11-file-explorer --undo-default` goes back, and `sudo apt remove win11-file-explorer` uninstalls it.
+
+### From source
+
+For other distributions, or to work on the code. `install.sh` itself needs no root access and only changes your
+own account:
 
 ```bash
 sudo apt install git python3-pyqt5 python3-pyqt5.qtsvg python3-gi
-```
-
-Then download it and add it to your applications menu:
-
-```bash
 git clone https://github.com/WakifRajin/win11-file-explorer-linux.git
 cd win11-file-explorer-linux
 ./install.sh
 ```
 
-Without git, download the source code from the
-[latest release](https://github.com/WakifRajin/win11-file-explorer-linux/releases/latest), unpack it, and run
-`./install.sh` in the folder.
-
-The installer needs no root access and only changes your own account. It has these options:
-
 | Command | What it does |
 |---|---|
-| `./install.sh` | Adds File Explorer to the applications menu |
-| `./install.sh --default` | Also opens folders with it, and "Show in folder" in other apps such as browsers |
+| `./install.sh` | Adds File Explorer to your applications menu |
+| `./install.sh --default` | Also opens folders with it, and "Show in folder" in other apps |
 | `./install.sh --desktop` | Also puts a shortcut on the desktop |
 | `./install.sh --remove` | Undoes all of the above |
 
-`--default` and `--desktop` can be used together. If you move the folder later, run `./install.sh` again.
-
-To try it without installing, run `./file-explorer`.
+`--default` and `--desktop` can be used together. The app runs from this folder, so keep it; if you move it, run
+`./install.sh` again. To try it without installing, run `./file-explorer`.
 
 <details>
 <summary>Other distributions, optional extras and updating</summary>
 
-- **Fedora:** `sudo dnf install git python3-qt5 python3-gobject`
-- **Arch, Manjaro:** `sudo pacman -S git python-pyqt5 qt5-svg python-gobject`
+- **Fedora:** install from source, with `sudo dnf install git python3-qt5 python3-gobject` first.
+- **Arch, Manjaro:** install from source, with `sudo pacman -S git python-pyqt5 qt5-svg python-gobject` first.
 - **Thumbnails** for videos and PDFs appear when `ffmpegthumbnailer` and `poppler-utils` are installed.
-- **Update** with `git pull` in the folder you cloned, or unpack a newer release and run its `./install.sh`.
+- **Update** by installing the newer `.deb`, or with `git pull` if you installed from source.
 
 It is developed and tested on Ubuntu 24.04 with GNOME on X11. Other distributions and desktops should work
 but have not been tested. On Wayland it runs through XWayland, also untested. Reports are welcome in
@@ -153,10 +162,11 @@ Type an address such as `smb://server/share` or `sftp://host/path` in the addres
 ## Command line
 
 ```bash
-./file-explorer ~/Documents ~/Downloads     # each folder opens in its own tab
-./file-explorer thispc:                     # also home:, gallery: and trash:
-./file-explorer --select ~/notes.txt        # shows the file selected in its folder
-./file-explorer --properties ~/notes.txt    # the same, and opens its Properties
+win11-file-explorer ~/Documents ~/Downloads     # each folder opens in its own tab
+win11-file-explorer thispc:                     # also home:, gallery: and trash:
+win11-file-explorer --select ~/notes.txt        # shows the file selected in its folder
+win11-file-explorer --properties ~/notes.txt    # the same, and opens its Properties
+win11-file-explorer --make-default              # opens folders with it; --undo-default goes back
 ```
 
 ## How it differs from Windows
@@ -173,8 +183,8 @@ Type an address such as `smb://server/share` or `sftp://host/path` in the addres
 ## FAQ
 
 **Can it replace Nautilus, Nemo, Dolphin or Thunar?**
-Yes. `./install.sh --default` makes folders open with it, and `./install.sh --remove` goes back to GNOME Files.
-Your old file manager stays installed. If you use a different one, set it again in your system settings.
+Yes. `win11-file-explorer --make-default` makes folders open with it, and `win11-file-explorer --undo-default` goes
+back to your desktop's own file manager, which stays installed all along.
 
 **"Show in folder" still opens GNOME Files sometimes. Why?**
 Only one program can answer those requests at a time. If GNOME Files is already running when the first request
@@ -198,7 +208,7 @@ There is nothing to build. Edit the code and run `./file-explorer`.
 | `explorer/navpane.py`, `addressbar.py`, `sidepane.py`, `dialogs.py` | The parts around it |
 | `explorer/ops.py`, `jobs.py` | File operations and undo; progress, conflicts and clipboard |
 | `explorer/fs.py`, `thumbs.py`, `launch.py`, `settings.py` | Listing, drives, recycle bin, search; thumbnails; opening files; settings |
-| `explorer/service.py` | "Show in folder" for other programs, over D-Bus |
+| `explorer/service.py`, `defaults.py` | "Show in folder" for other programs, over D-Bus; becoming the default app |
 | `explorer/theme.py`, `icons.py`, `widgets.py`, `x11.py` | Colours, artwork, controls, window shadow |
 
 Run the tests with:
@@ -209,6 +219,8 @@ python3 tests/test_ui.py
 ```
 
 They use temporary folders and their own recycle bin, so your files are never touched.
+
+`packaging/build-deb.sh` builds the `.deb` into `dist/`. The version comes from `explorer/__init__.py`.
 
 ## License
 

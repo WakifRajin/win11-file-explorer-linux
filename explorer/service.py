@@ -16,6 +16,7 @@ METHODS = {"ShowFolders": [], "ShowItems": ["--select"], "ShowItemProperties": [
 XML = f"<node><interface name='{NAME}'>" + "".join(
     f"<method name='{m}'><arg type='as' name='URIs' direction='in'/><arg type='s' name='StartupId' direction='in'/></method>"
     for m in METHODS) + "</interface></node>"
+LOOP = GLib.MainLoop()
 LAUNCHER = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "file-explorer")
 
 
@@ -27,6 +28,10 @@ def command(method, uris):
 
 def handle(_conn, _sender, _path, _iface, method, params, call):
     uris, startup_id = params.unpack()
+    if not os.path.exists(LAUNCHER):        # uninstalled meanwhile: let another file manager take over
+        call.return_dbus_error("org.freedesktop.DBus.Error.ServiceUnknown", "File Explorer is no longer installed.")
+        LOOP.quit()
+        return
     cmd = command(method, uris)
     if not cmd:
         call.return_dbus_error("org.freedesktop.DBus.Error.InvalidArgs", "No local files or folders were given.")
@@ -46,10 +51,9 @@ def handle(_conn, _sender, _path, _iface, method, params, call):
 
 
 def main():
-    loop = GLib.MainLoop()
     iface = Gio.DBusNodeInfo.new_for_xml(XML).interfaces[0]
     Gio.bus_own_name(Gio.BusType.SESSION, NAME, Gio.BusNameOwnerFlags.DO_NOT_QUEUE,
                      lambda conn, _: conn.register_object(PATH, iface, handle, None, None),
-                     None, lambda *_: loop.quit())
-    loop.run()
+                     None, lambda *_: LOOP.quit())
+    LOOP.run()
     return 0

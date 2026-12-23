@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=File Explorer
+Comment=Browse files and folders
+Exec=win11-file-explorer %U
+Icon=win11-file-explorer
+Terminal=false
+Categories=System;FileTools;FileManager;
+MimeType=inode/directory;
+Keywords=files;folders;explorer;windows;
+StartupWMClass=File Explorer
+Actions=this-pc;recycle-bin;
+
+[Desktop Action this-pc]
+Name=This PC
+Exec=win11-file-explorer thispc:
+
+[Desktop Action recycle-bin]
+Name=Recycle Bin
+Exec=win11-file-explorer trash:
