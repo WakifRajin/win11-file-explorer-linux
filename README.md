@@ -8,7 +8,7 @@
 
 Tabs, Home, Gallery, This PC, the Windows 11 toolbar and right-click menu, in light and dark.
 
-[Install](#install) · [Features](#features) · [Shortcuts](#keyboard-shortcuts) · [Differences from Windows](#how-it-differs-from-windows) · [FAQ](#faq) · [Development](#development)
+[Install](#install) · [Features](#features) · [Shortcuts](#keyboard-shortcuts) · [Differences from Windows](#how-it-differs-from-windows) · [FAQ](#faq) · [Development](#development) · [License](#license)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark.png">
@@ -205,3 +205,8 @@ python3 tests/test_ui.py
 ```
 
 They use temporary folders and their own recycle bin, so your files are never touched.
+
+## License
+
+Copyright © 2026 Azwad Wakif Rajin. Released under the [GNU General Public License v3.0](LICENSE): you may
+use, change and share it, and versions you distribute must stay under the same license with their source code.
