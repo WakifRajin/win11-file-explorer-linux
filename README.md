@@ -42,6 +42,10 @@ cd win11-file-explorer-linux
 ./install.sh
 ```
 
+Without git, download the source code from the
+[latest release](https://github.com/WakifRajin/win11-file-explorer-linux/releases/latest), unpack it, and run
+`./install.sh` in the folder.
+
 The installer needs no root access and only changes your own account. It has these options:
 
 | Command | What it does |
@@ -61,7 +65,7 @@ To try it without installing, run `./file-explorer`.
 - **Fedora:** `sudo dnf install git python3-qt5 python3-gobject`
 - **Arch, Manjaro:** `sudo pacman -S git python-pyqt5 qt5-svg python-gobject`
 - **Thumbnails** for videos and PDFs appear when `ffmpegthumbnailer` and `poppler-utils` are installed.
-- **Update** with `git pull` in the folder you cloned.
+- **Update** with `git pull` in the folder you cloned, or unpack a newer release and run its `./install.sh`.
 
 It is developed and tested on Ubuntu 24.04 with GNOME on X11. Other distributions and desktops should work
 but have not been tested. On Wayland it runs through XWayland, also untested. Reports are welcome in
