@@ -21,6 +21,11 @@ If you moved from Windows to Linux and miss File Explorer, this is for you. It i
 Python and Qt, not a theme and not a web page: it copies, moves, searches, previews and recycles your real
 files, and it can replace your default file manager.
 
+> [!NOTE]
+> This is a new project. Mounting and ejecting drives and connecting to network folders have not been tested on
+> real hardware yet. If something goes wrong, please open an
+> [issue](https://github.com/WakifRajin/win11-file-explorer-linux/issues).
+
 ## Install
 
 You need Python 3 with PyQt5 and PyGObject. On Ubuntu, Debian, Linux Mint, Pop!_OS and Zorin OS:
