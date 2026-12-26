@@ -39,7 +39,11 @@ sudo apt update
 sudo apt install win11-file-explorer
 ```
 
-New versions then arrive with your other system updates. To install without the repository, download the `.deb`
+New versions then arrive with your other system updates. The repository also has `win11-desktop`, the
+[Windows 11 Desktop](https://github.com/WakifRajin/win11-desktop-linux) with a taskbar, Settings, Task Manager and a newer
+version of this File Explorer; it takes the place of this package.
+
+To install without the repository, download the `.deb`
 file from the [latest release](https://github.com/WakifRajin/win11-file-explorer-linux/releases/latest) and run
 `sudo apt install ./win11-file-explorer_*_all.deb` in the folder it was saved in.
 
@@ -229,6 +233,7 @@ They use temporary folders and their own recycle bin, so your files are never to
 
 `packaging/build-deb.sh` builds the `.deb` into `dist/`. The version comes from `explorer/__init__.py`.
 `packaging/build-apt-repo.sh` builds the signed APT repository, and with `--publish` puts it on the `gh-pages` branch.
+Given a `.deb`, such as a new `win11-desktop`, it adds that one instead. What was published before is kept.
 
 ## License
 
