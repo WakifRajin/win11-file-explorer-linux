@@ -30,12 +30,18 @@ files, and it can replace your default file manager.
 
 ### Ubuntu, Debian, Linux Mint, Pop!_OS and Zorin OS
 
-Download the `.deb` file from the [latest release](https://github.com/WakifRajin/win11-file-explorer-linux/releases/latest),
-then install it from the folder it was saved in:
+Add the app's repository once, then install it with `apt`:
 
 ```bash
-sudo apt install ./win11-file-explorer_*_all.deb
+sudo wget -qO /usr/share/keyrings/win11-file-explorer.gpg https://wakifrajin.github.io/win11-file-explorer-linux/win11-file-explorer.gpg
+echo "deb [signed-by=/usr/share/keyrings/win11-file-explorer.gpg] https://wakifrajin.github.io/win11-file-explorer-linux stable main" | sudo tee /etc/apt/sources.list.d/win11-file-explorer.list
+sudo apt update
+sudo apt install win11-file-explorer
 ```
+
+New versions then arrive with your other system updates. To install without the repository, download the `.deb`
+file from the [latest release](https://github.com/WakifRajin/win11-file-explorer-linux/releases/latest) and run
+`sudo apt install ./win11-file-explorer_*_all.deb` in the folder it was saved in.
 
 **File Explorer** is now in your applications menu. To open folders with it, and "Show in folder" in other apps
 such as browsers, run this once:
@@ -74,7 +80,8 @@ cd win11-file-explorer-linux
 - **Fedora:** install from source, with `sudo dnf install git python3-qt5 python3-gobject` first.
 - **Arch, Manjaro:** install from source, with `sudo pacman -S git python-pyqt5 qt5-svg python-gobject` first.
 - **Thumbnails** for videos and PDFs appear when `ffmpegthumbnailer` and `poppler-utils` are installed.
-- **Update** by installing the newer `.deb`, or with `git pull` if you installed from source.
+- **Update** with `sudo apt update && sudo apt upgrade` if you added the repository, by installing the newer `.deb`
+  if you downloaded it, or with `git pull` if you installed from source.
 
 It is developed and tested on Ubuntu 24.04 with GNOME on X11. Other distributions and desktops should work
 but have not been tested. On Wayland it runs through XWayland, also untested. Reports are welcome in
@@ -221,6 +228,7 @@ python3 tests/test_ui.py
 They use temporary folders and their own recycle bin, so your files are never touched.
 
 `packaging/build-deb.sh` builds the `.deb` into `dist/`. The version comes from `explorer/__init__.py`.
+`packaging/build-apt-repo.sh` builds the signed APT repository, and with `--publish` puts it on the `gh-pages` branch.
 
 ## License
 
