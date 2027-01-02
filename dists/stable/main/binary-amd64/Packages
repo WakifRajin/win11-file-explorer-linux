@@ -1,0 +1,57 @@
+Package: win11-desktop
+Version: 2.1.0
+Architecture: all
+Maintainer: Azwad Wakif Rajin <69780475+WakifRajin@users.noreply.github.com>
+Installed-Size: 3190
+Depends: python3 (>= 3.9), python3-gi, python3-pyqt5, python3-pyqt5.qtsvg, qtwayland5, python3-xlib, libx11-6, libxext6, xdg-utils, dconf-cli, gpgv
+Recommends: gnome-shell (>= 46~), gvfs, gvfs-backends, ffmpegthumbnailer, poppler-utils, fonts-open-sans, wireplumber, pipewire-bin, network-manager, bluez, power-profiles-daemon, pkexec, packagekit-tools, update-manager, gnome-control-center, pciutils, gir1.2-gnomedesktop-4.0, gir1.2-gweather-4.0, gir1.2-ecal-2.0, evolution-data-server
+Conflicts: win11-file-explorer
+Replaces: win11-file-explorer
+Provides: win11-file-explorer (= 2.1.0)
+Filename: pool/main/win11-desktop_2.1.0_all.deb
+Size: 648064
+MD5sum: e7c6cb9793bde882c583d7007f1392aa
+SHA1: 8fcb4a124ceca0329620dc1b39f0ef5ed5a1b0e4
+SHA256: 39ba0ce8fc4b870383a2a1bc24d49cbacdd54543d5d534a106939f00eb6184ee
+Section: gnome
+Priority: optional
+Homepage: https://github.com/WakifRajin/win11-desktop-linux
+Description: Windows 11 style taskbar, File Explorer, Settings and Task Manager
+ Makes the desktop look and work like Windows 11:
+ .
+  * a taskbar with Start, search, window previews, tray, quick settings and
+    calendar, instead of the dock and the top bar (needs GNOME 46 to 51)
+  * snap layouts, Alt+Tab and Task View
+  * File Explorer, a file manager with tabs, Home, Gallery and This PC
+  * desktop icons and the desktop right-click menu
+  * Settings, for display, sound, network, personalization and more
+  * Task Manager, with processes, live graphs, startup apps and services
+  * tells you about new versions and installs them with one click
+ .
+ After installing, log out and in: a window offers to switch it all on. The
+ same window, "Windows 11 Desktop" in the apps, switches each part off again.
+
+Package: win11-file-explorer
+Version: 1.1.0
+Architecture: all
+Maintainer: Azwad Wakif Rajin <69780475+WakifRajin@users.noreply.github.com>
+Installed-Size: 350
+Depends: python3 (>= 3.9), python3-gi, python3-pyqt5, python3-pyqt5.qtsvg, libx11-6, libxext6, xdg-utils
+Recommends: gvfs, gvfs-backends, ffmpegthumbnailer, poppler-utils, fonts-open-sans
+Filename: pool/main/win11-file-explorer_1.1.0_all.deb
+Size: 82952
+MD5sum: 68ef6f73d1744a3f94d9395f735a5d7a
+SHA1: 41132a067f5a8e4af6ef0fabcb975b620e08478e
+SHA256: 51cff48a23b6fddc6ba860154b0bec28d4516435975714b922e875edc83c7cc9
+Section: utils
+Priority: optional
+Homepage: https://github.com/WakifRajin/win11-file-explorer-linux
+Description: file manager that looks and works like Windows 11 File Explorer
+ A native file manager with tabs, Home, Gallery, This PC, a Recycle Bin and the
+ Windows 11 toolbar and context menu, in light and dark.
+ .
+ It has eight views, search, preview and details panes, and file operations
+ with progress, conflict choices, undo and redo.
+ .
+ To open folders with it by default, run: win11-file-explorer --make-default
+
